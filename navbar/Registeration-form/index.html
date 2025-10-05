@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0d2a43, #00f2fe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+       
+.form-container h2{
+    text-align:center;
+   font-weight: bold;
+   font-size:50px;
+   font-family:system-ui;
+   font-style:italic;
+   margin-bottom:20px;
+
+    color: var(--white);
+       background: linear-gradient(90deg, #0a93d2 0%, white 50%, #e4dddd 100%);
+              background-size: 200% 100%;
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              animation: gradientReveal 3s ease-in-out infinite;
+  }
+                .split-reveal span:nth-child(1) { animation-delay: 0s; }
+          .split-reveal span:nth-child(2) { animation-delay: 0.1s; }
+          .split-reveal span:nth-child(3) { animation-delay: 0.2s; }
+          .split-reveal span:nth-child(4) { animation-delay: 0.3s; }
+          .split-reveal span:nth-child(5) { animation-delay: 0.4s; }
+          .split-reveal span:nth-child(6) { animation-delay: 0.5s; }
+          .split-reveal span:nth-child(7) { animation-delay: 0.6s; }
+          .split-reveal span:nth-child(8) { animation-delay: 0.7s; }
+  
+         @keyframes gradientReveal {
+              0%, 100% { background-position: -200% 0; }
+              50% { background-position: 200% 0; }
+          }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: blue;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 500px) {
+      .form-container {
+        padding: 20px;
+      }
+
+      button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Registration Form</h2>
+  <!-- humne noValidate ka use isliye kera hai humm chahate hai ye humara acc form filed ho nahi browser ke acc -->
+  <form id="registrationForm" novalidate>
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input type="text" id="name" />
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input type="text" id="email" />
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="contact">Contact Number *</label>
+      <input type="text" id="contact" maxlength="10"/>
+      <div class="error" id="contactError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="gender">Gender *</label>
+      <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+      <div class="error" id="genderError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password *</label>
+      <input type="password" id="password" />
+      <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password *</label>
+      <input type="password" id="confirmPassword" />
+      <div class="error" id="confirmPasswordError"></div>
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+</div>
+
+<script>
+
+// e.prevent uses form can not reffress ;
+  document.getElementById("registrationForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // after filled submit form all are clear exact its previous 
+    const errors = document.querySelectorAll(".error");
+    errors.forEach(el => el.innerText = "");
+
+    // Get input values => there is value and trim work like value is entered currently input value and trim is remove space whic has in input field
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const contact = document.getElementById("contact").value.trim();
+    const gender = document.getElementById("gender").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    let isValid = true;
+
+    // ye name ka liye hai 
+    if (name === "") {
+      document.getElementById("nameError").innerText = "Name is required.";
+      isValid = false;
+    } else {
+      for (let i = 0; i < name.length; i++) {
+        const ch = name[i];
+        if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ')) {
+          document.getElementById("nameError").innerText = "Name must only contain letters and spaces.";
+          isValid = false;
+          break;
+        }
+      }
+    }
+
+    // Email validation checck kerega ye agar hali hua to )
+    if (email === "") {
+      document.getElementById("emailError").innerText = "Email is required.";
+      isValid = false;
+
+      // Email field khali na ho
+   //Aur uska format sahi ho:
+    //@ hona chahiye
+    //@ ke baad . ho
+    //Aur . ke baad kam se kam 2 letters ho (e.g. .com, .in)
+    } else {
+      const atPos = email.indexOf("@");
+      const dotPos = email.lastIndexOf(".");
+      if (
+        atPos < 1 ||
+        dotPos < atPos + 2 ||
+        dotPos + 2 >= email.length
+      ) {
+        document.getElementById("emailError").innerText = "Email format is invalid.";
+        isValid = false;
+      }
+    }
+
+    // Contact number sirf 10 digit tak ka hona chaiye 
+    if (contact === "") {
+      document.getElementById("contactError").innerText = "Contact number is required.";
+      isValid = false;
+    } else if (contact.length !== 10) {
+      document.getElementById("contactError").innerText = "Contact number must be 10 digits.";
+      isValid = false;
+    } else {
+      for (let i = 0; i < contact.length; i++) {
+        if (contact[i] < '0' || contact[i] > '9') {
+          document.getElementById("contactError").innerText = "Contact number must contain only digits.";
+          isValid = false;
+          break;
+        }
+      }
+    }
+
+    // Gender validation
+    if (gender === "") {
+      document.getElementById("genderError").innerText = "Please select gender.";
+      isValid = false;
+    }
+
+   // password validation must be uppercase one letter and lower case special character on number digit 
+    if (password === "") {
+      document.getElementById("passwordError").innerText = "Password is required.";
+      isValid = false;
+    } else {
+      let hasUpper = false;
+      let hasLower = false;
+      let hasDigit = false;
+      let hasSpecial = false;
+      let specials = "!@#$%^&*()_+-=[]{}|;:',.<>?/";
+
+      if (password.length < 6) {
+        document.getElementById("passwordError").innerText = "Password must be at least 6 characters.";
+        isValid = false;
+      } else {
+        for (let i = 0; i < password.length; i++) {
+          let ch = password[i];
+          if (ch >= 'A' && ch <= 'Z') hasUpper = true;
+          else if (ch >= 'a' && ch <= 'z') hasLower = true;
+          else if (ch >= '0' && ch <= '9') hasDigit = true;
+          else if (specials.indexOf(ch) !== -1) hasSpecial = true;
+        }
+
+        if (!hasUpper || !hasLower || !hasDigit || !hasSpecial) {
+          document.getElementById("passwordError").innerText = "Password must include uppercase, lowercase, digit, and special character.";
+          isValid = false;
+        }
+      }
+    }
+
+    // Confirm password
+    if (confirmPassword === "") {
+      document.getElementById("confirmPasswordError").innerText = "Please confirm your password.";
+      isValid = false;
+    } else if (password !== confirmPassword) {
+      document.getElementById("confirmPasswordError").innerText = "Passwords do not match.";
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert("chal bhai bhar gaya tera form!");
+      document.getElementById("registrationForm").reset();
+      // function chalega submit ke baad reset hojayega sabh
+    }
+  });
+</script>
+
+</body>
+</html>

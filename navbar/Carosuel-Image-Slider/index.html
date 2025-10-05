@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IMAGE-SLIDER</title>
+        <!-- <link rel="stylesheet" href="Style.css"> -->
+        <!-- this is just arrow of right and left for this href link integrity is just for security -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+            <style>
+
+                
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #ccc6c6;
+    overflow: hidden;
+}
+
+.h1 h1 {
+    text-align:center;
+   font-weight: bold;
+   font-size:50px;
+   font-family:system-ui;
+   font-style:italic;
+   margin-bottom:20px;
+
+    color: var(--white);
+       background: linear-gradient(90deg, #0a93d2 0%, white 50%, #e4dddd 100%);
+              background-size: 200% 100%;
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              animation: gradientReveal 3s ease-in-out infinite;
+  }
+                .split-reveal span:nth-child(1) { animation-delay: 0s; }
+          .split-reveal span:nth-child(2) { animation-delay: 0.1s; }
+          .split-reveal span:nth-child(3) { animation-delay: 0.2s; }
+          .split-reveal span:nth-child(4) { animation-delay: 0.3s; }
+          .split-reveal span:nth-child(5) { animation-delay: 0.4s; }
+          .split-reveal span:nth-child(6) { animation-delay: 0.5s; }
+          .split-reveal span:nth-child(7) { animation-delay: 0.6s; }
+          .split-reveal span:nth-child(8) { animation-delay: 0.7s; }
+  
+         @keyframes gradientReveal {
+              0%, 100% { background-position: -200% 0; }
+              50% { background-position: 200% 0; }
+          }
+  
+
+.container{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+    height: 600px;
+    background: #f5f5f5;
+    box-shadow: 0 30px 50px #dbdbdb;
+}
+
+.container .slide .item{
+    width: 300px;
+    height: 200px;
+    position: absolute;
+    left: 30%;
+    top: 50%;
+    transform: translate(0, -50%);
+    border-radius: 20px;
+    box-shadow: 0 30px 50px #505050;
+    background-position: 50% 50%;
+    background-size: cover;
+    display: inline-block;
+    transition: 0.5s;
+}
+
+.slide .item:nth-child(1),
+.slide .item:nth-child(2){
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+.slide .item:nth-child(3){
+    left: 50%;
+}
+.slide .item:nth-child(4){
+    left: calc(60% + 220px);
+}
+
+/* after 6 images is opacity 0px is not visible only right side 50% + 660px move; */
+.slide .item:nth-child(n + 6){
+    left: calc(50% + 660px);
+    opacity: 0;
+}
+
+
+
+.item .content{
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    width: 300px;
+    text-align: left;
+    color: #eee;
+    transform: translate(0, -50%);
+    font-family: system-ui;
+    display: none;
+}
+
+
+.slide .item:nth-child(2) .content{
+    display: block;
+}
+
+
+.content .name{
+    font-size: 40px;
+    text-transform: uppercase;
+    font-weight: bold;
+    opacity: 0;
+    animation: animate 1s ease-in-out 1 forwards;
+}
+
+
+.content button{
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.6s 1 forwards;
+}
+
+
+@keyframes animate {
+    from{
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translate(0);
+        filter: blur(0);
+    }
+}
+
+.button{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    align-items: center;
+    position: absolute;
+    bottom: 20px;
+    left: 47%;
+}
+
+.button button{
+    width: 40px;
+    height: 35px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin: 30px 5px;
+    border: 1px solid #cb1616;
+    transition: 0.3s;
+}
+
+#count-display {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 30px 5px;
+}
+
+/*  is taken from AI */
+/* ========== MEDIA QUERIES ========== */
+
+/* For tablets and below */
+@media screen and (max-width: 1024px) {
+    .container {
+        width: 90%;
+        height: 500px;
+    }
+
+    .container .slide .item {
+        width: 250px;
+        height: 160px;
+    }
+
+    .item .content {
+        left: 60px;
+        width: 250px;
+    }
+
+    .content .name {
+        font-size: 32px;
+    }
+
+    .button {
+        left: 45%;
+        bottom: 15px;
+    }
+
+    .star-rating-container {
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* For mobile devices */
+@media screen and (max-width: 768px) {
+    .h1 h1 {
+        font-size: 30px;
+        margin-top: 10px;
+    }
+
+    .container {
+        width: 95%;
+        height: 400px;
+    }
+
+    .container .slide .item {
+        width: 200px;
+        height: 140px;
+        left: 20%;
+    }
+
+    .slide .item:nth-child(3) {
+        left: 40%;
+    }
+
+    .slide .item:nth-child(4) {
+        left: calc(50% + 150px);
+    }
+
+    .item .content {
+        left: 40px;
+        width: 180px;
+    }
+
+    .content .name {
+        font-size: 24px;
+    }
+
+    .button {
+        left: 40%;
+        bottom: 10px;
+    }
+
+    .button button {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    #count-display {
+        font-size: 18px;
+    }
+
+    .star-rating-container {
+        padding: 15px 20px;
+        bottom: 60px;
+    }
+
+    .star {
+        font-size: 28px;
+    }
+
+    .rating-title {
+        font-size: 14px;
+    }
+
+    .rating-display {
+        font-size: 12px;
+    }
+}
+
+/* For very small screens */
+@media screen and (max-width: 480px) {
+    .container {
+        height: 350px;
+    }
+
+    .container .slide .item {
+        width: 180px;
+        height: 120px;
+    }
+
+    .content .name {
+        font-size: 20px;
+    }
+
+    .item .content {
+        left: 30px;
+        width: 160px;
+    }
+
+    .button {
+        left: 35%;
+    }
+
+    .star-rating-container {
+        bottom: 50px;
+        padding: 10px 15px;
+    }
+
+    .star {
+        font-size: 24px;
+    }
+
+    .rating-title {
+        font-size: 13px;
+    }
+
+    .rating-display {
+        font-size: 11px;
+    }
+}
+
+
+
+/* star rating styling */
+
+
+
+.star-rating-container {
+    position: absolute;
+    bottom: 80px;
+    left: 51.3%;
+    transform: translateX(-50%);
+   background-color: transparent;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.881);
+    z-index: 100;
+}
+
+.rating-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #7d7d7d;
+    margin-bottom: 12px;
+    font-family: system-ui;
+}
+
+.stars {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.star {
+    font-size: 35px;
+    cursor: pointer;
+    color: #ddd;
+    transition: all 0.2s ease;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.star:hover {
+    transform: scale(1.15);
+    color: #ffc107;
+}
+
+.star.filled {
+    color: #ffc107;
+    animation: starPop 0.3s ease;
+}
+
+.star.hover {
+    color: #ffc107;
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.rating-display {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 500;
+    font-family: system-ui;
+}
+
+.rating-display.rated {
+    color: #ffc107;
+    font-weight: 600;
+}
+.reset-container{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    align-items: center;
+    position: absolute;
+    bottom: 20px;
+    left: 49%;
+
+}
+            </style>
+
+
+
+
+
+
+    </head>
+
+
+
+    <body>
+
+             <div class="h1"><h1>IMAGE SLIDER</h1></div>
+
+        <div class="container">
+            <div class="slide">
+
+                <!-- item 1 hai yeh jaha background mein ye image dalli hai or issi ke upar with the help of css switcheland shoe kwerega  -->
+
+                <div class="item"style="background-image: url(https://i.ibb.co/qCkd9jS/img1.jpg);">
+                    <div class="content">
+                        <div class="name">Switzerland</div>
+                    </div>
+                </div>
+                
+                <!--item-2  -->
+
+                <div class="item"style="background-image: url(https://i.ibb.co/jrRb11q/img2.jpg);">
+                    <div class="content">
+                        <div class="name">Finland</div>
+                    </div>
+                </div>
+
+                <!-- item 3 -->
+
+                <div class="item" style="background-image: url(https://i.ibb.co/NSwVv8D/img3.jpg);">
+                    <div class="content">
+                        <div class="name">Iceland</div>
+                    </div>
+                </div>
+
+                <!-- item 4 -->
+
+                <div class="item"style="background-image: url(https://i.ibb.co/Bq4Q0M8/img4.jpg);">
+                    <div class="content">
+                        <div class="name">Australia</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+              <!-- this is for button which is outside the container -->
+
+               
+            <div class="star-rating-container">
+                <div class="rating-title">Rate this Image</div>
+                <div class="stars" id="starContainer">
+                    <span class="star" data-rating="1"data-value>★</span>
+                    <span class="star" data-rating="2"data-value>★</span>
+                    <span class="star" data-rating="3"data-value>★</span>
+                    <span class="star" data-rating="4"data-value>★</span>
+                    <span class="star" data-rating="5"data-value>★</span>
+                </div>
+                <div class="rating-display" id="ratingDisplay">Click to rate</div>
+            </div>
+
+
+            <div class="reset-container"> <button onclick="resetAllRatings()">Reset All</button></div> 
+
+
+
+
+            <div class="button">
+                <button id="prev-button" class="prev"><i class="fa-solid fa-angles-left"></i></button>
+                <div id="count-display">0</div>
+                <button id="next-button" class="next"><i class="fa-solid fa-angles-right"></i></button>
+            </div>
+
+           <!-- this is for rating the images -->
+           
+
+        <script>
+
+
+let next = document.querySelector('.next')
+let prev = document.querySelector('.prev')
+
+
+// ismein ye nxt img ke liye lagaya hai jaha function apna kese work ker raha hai ki items ek varibale ke andar store ker raha hai .item class ko  and uske baadbrowser document pe slide class ke andar append ker raha hai item of indexing [0];
+next.addEventListener('click', function(){
+    let items = document.querySelectorAll('.item')
+    document.querySelector('.slide').appendChild(items[0])
+})
+
+prev.addEventListener('click', function(){
+    let items = document.querySelectorAll('.item')
+
+    //prepend(items[items.length - 1]) ka matlab hai →
+    //"Array ka last item uthao, aur usko parent ke starting me insert kar do."
+    //Ye trick zyada tar carousel/slider banate waqt use hoti hai, taaki jab tum left side slide karte ho toh last element automatically start me aa jaye (infinite loop jaisa effect).
+    document.querySelector('.slide').prepend(items[items.length - 1]) // here the length of items = 6
+})
+
+
+const countDisplay = document.getElementById("count-display");
+const prevButton = document.getElementById("prev-button");
+const nextButton = document.getElementById("next-button");
+
+
+
+// ye ek aise infinite type ka logic hai jisee image bar bar aatti rahegi;
+let count = 0;
+
+function updateCount() {
+    countDisplay.textContent = count;
+}
+
+
+prevButton.addEventListener("click", function() {
+    count--;
+    updateCount();
+});
+
+nextButton.addEventListener("click", function() {
+    count++;
+    updateCount();
+});
+
+
+// Assuming these are already defined globally:
+let currentImageIndex = null;
+
+let imageRatings = JSON.parse(localStorage.getItem('imageRatings')) || {};
+let isRatingLocked = false; // This will lock per image
+
+const stars = document.querySelectorAll('.star');
+const ratingDisplay = document.getElementById('ratingDisplay');
+
+// Called when image changes in slider
+function updateCurrentImage() {
+    const items = document.querySelectorAll('.item');
+    const mainImage = items[1]; // Assuming this is the center/main image in the slider
+
+    const bgImage = mainImage.style.backgroundImage;
+    currentImageIndex = bgImage;
+
+    // Lock the rating only if already rated
+    isRatingLocked = !!imageRatings[currentImageIndex];
+
+    updateStarDisplay();
+}
+
+// Update star display based on saved rating
+function updateStarDisplay() {
+    const savedRating = imageRatings[currentImageIndex] || 0;
+
+    stars.forEach((star, index) => {
+        star.classList.toggle('filled', index < savedRating);
+    });
+
+    if (savedRating > 0) {
+        ratingDisplay.textContent = `You rated: ${savedRating} star${savedRating > 1 ? 's' : ''}`;
+        ratingDisplay.classList.add('rated');
+    } else {
+        ratingDisplay.textContent = 'Click to rate';
+        ratingDisplay.classList.remove('rated');
+    }
+}
+
+// Add event listeners to each star
+stars.forEach((star, index) => {
+
+    // Hover effect — only if not locked
+    star.addEventListener('mouseenter', () => {
+        if (isRatingLocked) return;
+
+        stars.forEach((s, i) => {
+            s.classList.toggle('hover', i <= index);
+        });
+    });
+
+    // Click event to rate — only if not locked
+    star.addEventListener('click', () => {
+        if (isRatingLocked) return;
+
+        const rating = index + 1;
+
+        imageRatings[currentImageIndex] = rating;
+        isRatingLocked = true; // Lock rating after one click
+
+        localStorage.setItem('imageRatings', JSON.stringify(imageRatings));
+
+        updateStarDisplay();
+    });
+});
+
+// Remove hover styles when mouse leaves the star area
+document.getElementById('starContainer').addEventListener('mouseleave', () => {
+    if (isRatingLocked) return;
+
+    stars.forEach(star => star.classList.remove('hover'));
+});
+
+// reset rating
+
+// Call resetRating() when star is clicked and imageIndex is passed
+stars.forEach((star, index) => {
+    star.addEventListener('click', () => {
+        resetRating(); // Reset rating for all images
+    });
+});
+
+
+
+
+        </script>
+   </body>
+</html>
